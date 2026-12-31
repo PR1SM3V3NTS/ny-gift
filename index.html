@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Love • Happy New Year 2027</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        script: ['"Dancing Script"', 'cursive'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        midnight: '#0f1021',
+                        plum: '#1d162d',
+                        gold: '#f3d28f',
+                        blush: '#f7c6d0',
+                        rosewood: '#e28ea2',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Theme & Dreamy Background */
+        body {
+            background: radial-gradient(circle at 20% 20%, #2a1d3d 0%, #141226 45%, #090a14 100%);
+            color: #fdf2f4;
+            overflow-x: hidden;
+            min-height: 100dvh;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(29, 22, 45, 0.55);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(243, 210, 143, 0.22);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), 0 0 40px rgba(247, 198, 208, 0.08);
+        }
+
+        /* Paper Letter Texture */
+        .letter-paper {
+            background: linear-gradient(145deg, rgba(255, 248, 243, 0.96), rgba(252, 236, 232, 0.94));
+            color: #2c1e26;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), 0 0 35px rgba(243, 210, 143, 0.18);
+            border: 1px solid rgba(243, 210, 143, 0.5);
+        }
+
+        /* Screen Transitions */
+        .screen {
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .screen-hidden {
+            opacity: 0;
+            pointer-events: none;
+            position: absolute;
+            inset: 0;
+            transform: scale(0.96) translateY(16px);
+            visibility: hidden;
+        }
+        .screen-active {
+            opacity: 1;
+            pointer-events: auto;
+            position: relative;
+            transform: scale(1) translateY(0);
+            visibility: visible;
+        }
+
+        /* Floating Background Particles */
+        @keyframes floatUp {
+            0% { transform: translateY(105vh) rotate(0deg) scale(0.8); opacity: 0; }
+            15% { opacity: 0.75; }
+            85% { opacity: 0.75; }
+            100% { transform: translateY(-10vh) rotate(360deg) scale(1.1); opacity: 0; }
+        }
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatUp linear infinite;
+        }
+
+        /* Confetti Fall (Screen 3) */
+        @keyframes confettiFall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.9; }
+            90% { opacity: 0.9; }
+            100% { transform: translateY(110vh) rotate(540deg); opacity: 0; }
+        }
+        .confetti-piece {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            animation: confettiFall linear infinite;
+        }
+
+        /* Button Playful Bounce */
+        @keyframes yesPulse {
+            0%, 100% { box-shadow: 0 0 25px rgba(247, 198, 208, 0.45), 0 0 50px rgba(243, 210, 143, 0.2); }
+            50% { box-shadow: 0 0 38px rgba(247, 198, 208, 0.75), 0 0 70px rgba(243, 210, 143, 0.38); }
+        }
+        .yes-glow {
+            animation: yesPulse 2.4s ease-in-out infinite;
+            transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), font-size 0.35s ease, padding 0.35s ease, width 0.4s ease, height 0.4s ease, border-radius 0.4s ease;
+        }
+
+        /* Photobooth Camera Flash */
+        @keyframes cameraFlash {
+            0% { opacity: 0; }
+            12% { opacity: 0.95; }
+            100% { opacity: 0; }
+        }
+        .flash-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle, #fffdf7 0%, #fcebd8 100%);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 60;
+        }
+        .flash-active {
+            animation: cameraFlash 0.65s ease-out forwards;
+        }
+
+        /* Film Strip Sprocket Holes */
+        .film-strip {
+            background: #121018;
+            border: 2px solid #2b2436;
+            box-shadow: 0 20px 55px rgba(0,0,0,0.7), 0 0 25px rgba(243, 210, 143, 0.12);
+        }
+        .sprocket-col {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 12px 0;
+        }
+        .sprocket-hole {
+            width: 11px;
+            height: 16px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 3px;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.8);
+        }
+
+        /* Polaroid Slide Transition */
+        .photo-slot {
+            transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+        }
+        .photo-active {
+            opacity: 1;
+            transform: scale(1);
+            filter: sepia(0.08) contrast(1.04) brightness(1.03);
+            z-index: 2;
+        }
+        .photo-inactive {
+            opacity: 0;
+            transform: scale(1.06);
+            z-index: 1;
+        }
+
+        /* Candlelight Flicker */
+        @keyframes candleGlow {
+            0%, 100% { opacity: 0.35; transform: scale(1); }
+            50% { opacity: 0.55; transform: scale(1.08); }
+        }
+        .candle-aura {
+            animation: candleGlow 4s ease-in-out infinite;
+        }
+
+        /* Subtle Heartbeat */
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.12); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.08); }
+            70% { transform: scale(1); }
+        }
+        .animate-heartbeat {
+            animation: heartbeat 2.2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased relative flex flex-col items-center justify-center min-h-[100dvh] p-4 sm:p-6 selection:bg-gold/30 selection:text-white">
+
+    <!-- Camera Flash Overlay -->
+    <div id="flashOverlay" class="flash-overlay"></div>
+
+    <!-- Ambient Background Particles Container -->
+    <div id="bgParticles" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+    <!-- Confetti Container (Active on Screen 3) -->
+    <div id="confettiContainer" class="fixed inset-0 pointer-events-none overflow-hidden z-0 hidden"></div>
+
+    <!-- Soft Ambient Glow Orbs -->
+    <div class="fixed -top-24 -left-24 w-72 h-72 rounded-full bg-gold/15 blur-3xl pointer-events-none z-0 candle-aura"></div>
+    <div class="fixed -bottom-24 -right-24 w-80 h-80 rounded-full bg-blush/15 blur-3xl pointer-events-none z-0 candle-aura" style="animation-delay: 2s;"></div>
+
+    <!-- Main App Container -->
+    <main class="relative z-10 w-full max-w-md sm:max-w-lg mx-auto flex flex-col items-center justify-center min-h-[85dvh]">
+
+        <!-- ===================================================== -->
+        <!-- SCREEN 1: "DO YOU LOVE ME?"                           -->
+        <!-- ===================================================== -->
+        <section id="screen1" class="screen screen-active w-full flex flex-col items-center justify-center">
+            <div class="glass-card rounded-3xl p-7 sm:p-9 w-full text-center relative overflow-hidden">
+                <!-- Tiny NYE Badge -->
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-gold/30 text-gold text-xs tracking-widest uppercase mb-5">
+                    <span>✨</span>
+                    <span>Dec 31, 2026</span>
+                    <span>✨</span>
+                </div>
+
+                <!-- Cute Animated Heart SVG -->
+                <div class="flex justify-center mb-4">
+                    <div class="w-20 h-20 rounded-full bg-gradient-to-br from-blush/20 to-gold/20 border border-blush/30 flex items-center justify-center animate-heartbeat shadow-inner">
+                        <svg class="w-11 h-11 text-blush drop-shadow-[0_0_12px_rgba(247,198,208,0.65)]" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Main Question -->
+                <h1 class="font-serif text-3xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-gold via-blush to-gold leading-tight mb-2">
+                    Do you love me?
+                </h1>
+                <p id="subPrompt" class="text-sm sm:text-base text-rose-100/75 font-light mb-8 min-h-[24px] transition-all duration-300">
+                    Before we step into 2027 together...
+                </p>
+
+                <!-- Buttons Container -->
+                <div class="relative flex flex-col sm:flex-row items-center justify-center gap-4 min-h-[120px] w-full">
+                    <button id="yesBtn" type="button"
+                        class="yes-glow z-30 rounded-full bg-gradient-to-r from-rosewood via-blush to-gold text-midnight font-semibold text-lg px-9 py-3.5 shadow-xl cursor-pointer select-none active:scale-95 flex items-center justify-center gap-2 whitespace-nowrap">
+                        <span>Yes</span>
+                        <span>💖</span>
+                    </button>
+
+                    <button id="noBtn" type="button"
+                        class="z-20 rounded-full bg-white/10 hover:bg-white/15 border border-white/25 text-rose-100/90 font-medium text-base px-7 py-3 transition-all duration-300 cursor-pointer select-none active:scale-95 whitespace-nowrap">
+                        No
+                    </button>
+                </div>
+
+                <!-- Distance Note -->
+                <p class="mt-7 text-[11px] tracking-wider uppercase text-gold/60">
+                    Miles apart • Hearts right here
+                </p>
+            </div>
+        </section>
+
+        <!-- Fullscreen Takeover Yes Button (Activated after many "No" clicks) -->
+        <button id="yesFullscreenBtn" type="button"
+            class="fixed inset-0 z-50 bg-gradient-to-br from-rosewood via-blush to-gold text-midnight font-serif font-bold text-4xl sm:text-6xl flex flex-col items-center justify-center gap-4 opacity-0 pointer-events-none scale-50 transition-all duration-500 ease-out cursor-pointer">
+            <span class="animate-heartbeat text-7xl sm:text-8xl">💖</span>
+            <span>YES!</span>
+            <span class="font-sans text-sm sm:text-base font-medium uppercase tracking-widest opacity-80 mt-2">
+                (There was never another option!)
+            </span>
+        </button>
+
+
+        <!-- ===================================================== -->
+        <!-- SCREEN 2: ANIMATED VINTAGE PHOTOBOOTH                 -->
+        <!-- ===================================================== -->
+        <section id="screen2" class="screen screen-hidden w-full flex flex-col items-center justify-center py-4">
+            <div class="w-full flex flex-col items-center">
+                <!-- Header -->
+                <div class="text-center mb-4">
+                    <p class="font-script text-2xl sm:text-3xl text-gold mb-0.5">Our Little Film Strip</p>
+                    <p class="text-xs uppercase tracking-[0.22em] text-blush/80">Memory Booth • Dec 31, 2026</p>
+                </div>
+
+                <!-- Vintage Film Strip Container -->
+                <div class="film-strip rounded-2xl p-2.5 sm:p-3 flex items-stretch gap-2 sm:gap-3 w-full max-w-[340px] sm:max-w-[380px] relative">
+                    <!-- Left Sprocket Holes -->
+                    <div class="sprocket-col shrink-0">
+                        <div class="sprocket-hole"></div>
+                        <div class="sprocket-hole"></div>
+                        <div class="sprocket-hole"></div>
+                        <div class="sprocket-hole"></div>
+                        <div class="sprocket-hole"></div>
+                        <div class="sprocket-hole"></div>
+                        <div class="sprocket-hole"></div>
+                        <div class="sprocket-hole"></div>
+                        <div class="sprocket-hole"></div>
+                    </div>
+
+                    <!-- Center Photo Viewer Frame -->
+                    <div class="flex-1 flex flex-col bg-[#1b1724] rounded-lg p-2.5 border border-white/10">
+                        <!-- Top Date Stamp -->
+                        <div class="flex items-center justify-between text-[10px] font-mono tracking-widest text-gold/80 mb-2 px-1">
+                            <span>REC ●</span>
+                            <span id="frameCounter">01 / 04</span>
+                            <span>12·31·26</span>
+                        </div>
+
+                        <!-- Animated Photo Viewport -->
+                        <div id="photoViewport" class="relative w-full aspect-[4/5] rounded-md overflow-hidden bg-midnight shadow-inner border border-gold/20">
+                            <!-- Slot 1 -->
+                            <div id="slide0" class="photo-slot photo-active absolute inset-0 flex flex-col items-center justify-center">
+                                <img id="img0" src="photo1.jpg" alt="Photo 1" class="w-full h-full object-cover">
+                                <div id="placeholder0" class="hidden w-full h-full bg-gradient-to-br from-[#2d1b3d] via-[#4a2545] to-[#1b1429] flex flex-col items-center justify-center p-5 text-center">
+                                    <svg class="w-24 h-24 text-blush/90 mb-3 drop-shadow-lg" viewBox="0 0 120 120" fill="none">
+                                        <circle cx="60" cy="60" r="46" stroke="#f3d28f" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
+                                        <path d="M60 88C60 88 28 69 28 47C28 36 37 28 46 28C52 28 57 31 60 36C63 31 68 28 74 28C83 28 92 36 92 47C92 69 60 88 60 88Z" fill="#f7c6d0" fill-opacity="0.22" stroke="#f7c6d0" stroke-width="2.2"/>
+                                        <path d="M46 53C46 53 50 48 55 53" stroke="#f3d28f" stroke-width="2" stroke-linecap="round"/>
+                                        <path d="M65 53C65 53 69 48 74 53" stroke="#f3d28f" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                    <span class="font-script text-2xl text-gold">Photo 1</span>
+                                    <span class="text-xs text-rose-100/70 mt-1">Our Favorite Beginning</span>
+                                </div>
+                            </div>
+
+                            <!-- Slot 2 -->
+                            <div id="slide1" class="photo-slot photo-inactive absolute inset-0 flex flex-col items-center justify-center">
+                                <img id="img1" src="photo2.jpg" alt="Photo 2" class="w-full h-full object-cover">
+                                <div id="placeholder1" class="hidden h-full bg-gradient-to-br from-[#1b223d] via-[#342347] to-[#1a1326] flex flex-col items-center justify-center p-5 text-center">
+                                    <svg class="w-24 h-24 text-gold/90 mb-3 drop-shadow-lg" viewBox="0 0 120 120" fill="none">
+                                        <circle cx="42" cy="58" r="14" stroke="#f7c6d0" stroke-width="2.2" fill="#f7c6d0" fill-opacity="0.15"/>
+                                        <circle cx="78" cy="58" r="14" stroke="#f3d28f" stroke-width="2.2" fill="#f3d28f" fill-opacity="0.15"/>
+                                        <path d="M42 72C30 74 22 83 22 95" stroke="#f7c6d0" stroke-width="2.2" stroke-linecap="round"/>
+                                        <path d="M78 72C90 74 98 83 98 95" stroke="#f3d28f" stroke-width="2.2" stroke-linecap="round"/>
+                                        <path d="M56 36C56 36 60 31 64 36C68 31 72 36 64 44C56 36 56 36 56 36Z" fill="#f7c6d0"/>
+                                    </svg>
+                                    <span class="font-script text-2xl text-gold">Photo 2</span>
+                                    <span class="text-xs text-rose-100/70 mt-1">Late-Night Calls & Laughter</span>
+                                </div>
+                            </div>
+
+                            <!-- Slot 3 -->
+                            <div id="slide2" class="photo-slot photo-inactive absolute inset-0 flex flex-col items-center justify-center">
+                                <img id="img2" src="photo3.jpg" alt="Photo 3" class="w-full h-full object-cover">
+                                <div id="placeholder2" class="hidden h-full bg-gradient-to-br from-[#3b1d2e] via-[#261a36] to-[#121324] flex flex-col items-center justify-center p-5 text-center">
+                                    <svg class="w-24 h-24 text-blush/90 mb-3 drop-shadow-lg" viewBox="0 0 120 120" fill="none">
+                                        <path d="M32 82C48 45 72 45 88 82" stroke="#f3d28f" stroke-width="2" stroke-dasharray="5 5"/>
+                                        <circle cx="32" cy="82" r="5" fill="#f7c6d0"/>
+                                        <circle cx="88" cy="82" r="5" fill="#f3d28f"/>
+                                        <path d="M60 30L63 39L72 42L63 45L60 54L57 45L48 42L57 39L60 30Z" fill="#f3d28f"/>
+                                    </svg>
+                                    <span class="font-script text-2xl text-gold">Photo 3</span>
+                                    <span class="text-xs text-rose-100/70 mt-1">Every Mile Worth It</span>
+                                </div>
+                            </div>
+
+                            <!-- Slot 4 -->
+                            <div id="slide3" class="photo-slot photo-inactive absolute inset-0 flex flex-col items-center justify-center">
+                                <img id="img3" src="photo4.jpg" alt="Photo 4" class="w-full h-full object-cover">
+                                <div id="placeholder3" class="hidden h-full bg-gradient-to-br from-[#1f1933] via-[#3d2938] to-[#151221] flex flex-col items-center justify-center p-5 text-center">
+                                    <svg class="w-24 h-24 text-gold/90 mb-3 drop-shadow-lg" viewBox="0 0 120 120" fill="none">
+                                        <path d="M40 30H80L72 62C70 70 65 74 60 74C55 74 50 70 48 62L40 30Z" stroke="#f3d28f" stroke-width="2.2" fill="#f3d28f" fill-opacity="0.12"/>
+                                        <path d="M60 74V94" stroke="#f3d28f" stroke-width="2.2"/>
+                                        <path d="M45 94H75" stroke="#f3d28f" stroke-width="2.2" stroke-linecap="round"/>
+                                        <circle cx="54" cy="48" r="2.5" fill="#f7c6d0"/>
+                                        <circle cx="65" cy="42" r="2" fill="#f3d28f"/>
+                                        <circle cx="60" cy="58" r="2" fill="#fff"/>
+                                    </svg>
+                                    <span class="font-script text-2xl text-gold">Photo 4</span>
+                                    <span class="text-xs text-rose-100/70 mt-1">To Us & 2027</span>
+                                </div>
+                            </div>
+
+                            <!-- Warm Film Vignette Overlay -->
+                            <div class="absolute inset-0 pointer-events-none shadow-[inset_0_0_35px_rgba(0,0,0,0.55)] z-10"></div>
+                        </div>
+
+                        <!-- Caption Bar -->
+                        <div class="mt-2.5 text-center">
+                            <p id="photoCaption" class="font-script text-xl text-blush transition-opacity duration-300">
+                                Every moment with you is magic
+                            </p>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden mt-2.5">
+                            <div id="boothProgress" class="h-full bg-gradient-to-r from-blush via-gold to-rosewood w-0 transition-[width] duration-150 ease-linear"></div>
+                        </div>
+
+                        <!-- Bottom Film Branding -->
+                        <div class="flex items-center justify-between text-[9px] font-mono tracking-widest text-white/40 mt-2 px-1">
+                            <span>LOVEBOOTH 400</span>
+                            <span>♥ ALWAYS</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Sprocket Holes -->
+                    <div class="sprocket-col shrink-0">
+                        <div class="sprocket-hole"></div>
+                        <div class="sprocket-hole"></div>
+                        <div class="sprocket-hole"></div>
+                        <div class="sprocket-hole"></div>
+                        <div class="sprocket-hole"></div>
+                        <div class="sprocket-hole"></div>
+                        <div class="sprocket-hole"></div>
+                        <div class="sprocket-hole"></div>
+                        <div class="sprocket-hole"></div>
+                    </div>
+                </div>
+
+                <!-- Controls Row -->
+                <div class="mt-5 flex flex-wrap items-center justify-center gap-3 w-full">
+                    <!-- Replay Button -->
+                    <button id="replayBtn" type="button"
+                        class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/20 text-xs sm:text-sm text-rose-100 flex items-center gap-1.5 transition cursor-pointer active:scale-95">
+                        <span>↻</span>
+                        <span>Replay</span>
+                    </button>
+
+                    <!-- Upload Real Photos Button (Subtle & Helpful) -->
+                    <label for="photoUpload"
+                        class="px-4 py-2.5 rounded-full bg-white/5 hover:bg-white/15 border border-gold/30 text-xs sm:text-sm text-gold/90 flex items-center gap-1.5 transition cursor-pointer active:scale-95">
+                        <span>📷</span>
+                        <span>Upload Our Photos</span>
+                    </label>
+                    <input id="photoUpload" type="file" accept="image/*" multiple class="hidden">
+
+                    <!-- Glowing Next Button (Revealed after sequence finishes) -->
+                    <button id="nextToLetterBtn" type="button"
+                        class="px-7 py-2.5 rounded-full bg-gradient-to-r from-gold via-blush to-gold text-midnight font-semibold text-sm sm:text-base shadow-[0_0_25px_rgba(243,210,143,0.45)] transition-all duration-500 opacity-0 pointer-events-none scale-90 flex items-center gap-2 cursor-pointer active:scale-95">
+                        <span>Next</span>
+                        <span>→</span>
+                    </button>
+                </div>
+
+                <p class="mt-3 text-[11px] text-rose-100/45 text-center">
+                    Tip: Select up to 4 photos with “Upload Our Photos” to preview yours in the strip.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- ===================================================== -->
+        <!-- SCREEN 3: NEW YEAR'S EVE LOVE LETTER                  -->
+        <!-- ===================================================== -->
+        <section id="screen3" class="screen screen-hidden w-full flex flex-col items-center justify-center py-6">
+            <div class="letter-paper rounded-2xl p-6 sm:p-9 w-full relative overflow-hidden">
+                <!-- Subtle Gold Corner Flourishes -->
+                <div class="absolute top-3 left-3 w-6 h-6 border-t-2 border-l-2 border-amber-400/60 rounded-tl-md pointer-events-none"></div>
+                <div class="absolute top-3 right-3 w-6 h-6 border-t-2 border-r-2 border-amber-400/60 rounded-tr-md pointer-events-none"></div>
+                <div class="absolute bottom-3 left-3 w-6 h-6 border-b-2 border-l-2 border-amber-400/60 rounded-bl-md pointer-events-none"></div>
+                <div class="absolute bottom-3 right-3 w-6 h-6 border-b-2 border-r-2 border-amber-400/60 rounded-br-md pointer-events-none"></div>
+
+                <!-- Tiny Edit Letter Toggle in Corner -->
+                <button id="editLetterToggle" type="button" title="Customize Letter"
+                    class="absolute top-4 right-5 text-[11px] font-medium text-rose-900/45 hover:text-rose-900/90 transition px-2 py-1 rounded-md hover:bg-rose-900/5 cursor-pointer">
+                    ✎ Edit Letter
+                </button>
+
+                <!-- Letter Header -->
+                <div class="text-center mt-2 mb-6">
+                    <p class="text-[11px] uppercase tracking-[0.25em] text-amber-700/80 font-medium mb-1">
+                        New Year’s Eve • December 31, 2026
+                    </p>
+                    <h2 class="font-script text-3xl sm:text-4xl text-rose-900" id="letterHeading">
+                        My Dearest Love,
+                    </h2>
+                    <div class="w-16 h-[1px] bg-gradient-to-r from-transparent via-amber-500/70 to-transparent mx-auto mt-3"></div>
+                </div>
+
+                <!-- Letter Body (View Mode) -->
+                <div id="letterBodyView" class="font-serif text-[15px] sm:text-base leading-relaxed text-[#3a2630] space-y-4 whitespace-pre-line">
+As the clock counts down the final moments of 2026, I wish more than anything that I could reach through the screen and hold your hand tonight.
+
+Being long-distance isn’t always easy, but loving you is the easiest and most wonderful thing I have ever done. You turned every late-night call, every “good morning” text, and every silly laugh into my favorite parts of the year.
+
+Thank you for your patience, your warmth, and the way you make me feel completely at home even from miles away. No matter how far apart we are when the fireworks light up the sky tonight, you are the only person I want to bring into 2027.
+
+Here’s to closing the distance, making a thousand new memories, and holding you for real very, very soon.
+                </div>
+
+                <!-- Letter Body (Edit Mode - Hidden by Default) -->
+                <div id="letterBodyEdit" class="hidden space-y-3">
+                    <label class="block text-xs uppercase tracking-wider text-rose-900/70 font-medium">Greeting</label>
+                    <input id="editHeadingInput" type="text"
+                        class="w-full rounded-lg border border-amber-400/50 bg-white/80 px-3 py-2 text-sm text-rose-950 focus:outline-none focus:ring-2 focus:ring-amber-400/60">
+                    
+                    <label class="block text-xs uppercase tracking-wider text-rose-900/70 font-medium">Your Letter</label>
+                    <textarea id="editBodyInput" rows="8"
+                        class="w-full rounded-lg border border-amber-400/50 bg-white/80 px-3 py-2 text-sm text-rose-950 leading-relaxed focus:outline-none focus:ring-2 focus:ring-amber-400/60"></textarea>
+                    
+                    <label class="block text-xs uppercase tracking-wider text-rose-900/70 font-medium">Sign-off</label>
+                    <input id="editSignInput" type="text"
+                        class="w-full rounded-lg border border-amber-400/50 bg-white/80 px-3 py-2 text-sm text-rose-950 focus:outline-none focus:ring-2 focus:ring-amber-400/60">
+
+                    <div class="flex justify-end gap-2 pt-1">
+                        <button id="cancelEditBtn" type="button" class="px-4 py-1.5 rounded-full text-xs text-rose-900/70 hover:bg-rose-900/10 cursor-pointer">Cancel</button>
+                        <button id="saveEditBtn" type="button" class="px-5 py-1.5 rounded-full bg-rose-900 text-amber-50 text-xs font-medium shadow hover:bg-rose-800 cursor-pointer">Save Letter</button>
+                    </div>
+                </div>
+
+                <!-- Sign-off -->
+                <div id="letterSignView" class="mt-7 text-right">
+                    <p class="font-script text-2xl sm:text-3xl text-rose-900" id="letterSignText">
+                        Forever yours, with all my love ♥
+                    </p>
+                    <p class="text-[11px] uppercase tracking-widest text-amber-700/70 mt-1">
+                        Happy New Year, Baby ✨
+                    </p>
+                </div>
+            </div>
+
+            <!-- Back to Start Option -->
+            <button id="backToStartBtn" type="button"
+                class="mt-6 px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/15 border border-gold/30 text-gold text-xs sm:text-sm tracking-wide flex items-center gap-2 transition cursor-pointer active:scale-95">
+                <span>←</span>
+                <span>Back to Start</span>
+            </button>
+        </section>
+
+    </main>
+
+    <script>
+        /* =========================================================
+           1. AMBIENT PARTICLES & CONFETTI
+        ========================================================= */
+        function createBackgroundParticles() {
+            const container = document.getElementById('bgParticles');
+            const symbols = ['✨', '♥', '✦', '♡', '·'];
+            const count = 22;
+
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('span');
+                el.className = 'particle select-none';
+                el.textContent = symbols[i % symbols.length];
+                const size = 10 + Math.random() * 14;
+                el.style.fontSize = `${size}px`;
+                el.style.left = `${Math.random() * 100}%`;
+                el.style.color = i % 2 === 0 ? 'rgba(243, 210, 143, 0.5)' : 'rgba(247, 198, 208, 0.45)';
+                el.style.animationDuration = `${11 + Math.random() * 14}s`;
+                el.style.animationDelay = `-${Math.random() * 18}s`;
+                container.appendChild(el);
+            }
+        }
+
+        function createConfetti() {
+            const container = document.getElementById('confettiContainer');
+            if (container.children.length > 0) return;
+            const colors = ['#f3d28f', '#f7c6d0', '#ffe8b6', '#e28ea2', '#ffffff'];
+            for (let i = 0; i < 36; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece rounded-sm';
+                const isCircle = Math.random() > 0.5;
+                piece.style.width = isCircle ? '6px' : '7px';
+                piece.style.height = isCircle ? '6px' : '11px';
+                if (isCircle) piece.style.borderRadius = '999px';
+                piece.style.backgroundColor = colors[i % colors.length];
+                piece.style.left = `${Math.random() * 100}%`;
+                piece.style.animationDuration = `${5 + Math.random() * 7}s`;
+                piece.style.animationDelay = `-${Math.random() * 8}s`;
+                container.appendChild(piece);
+            }
+        }
+
+        /* =========================================================
+           2. SCREEN TRANSITION HELPER
+        ========================================================= */
+        const screen1 = document.getElementById('screen1');
+        const screen2 = document.getElementById('screen2');
+        const screen3 = document.getElementById('screen3');
+        const confettiContainer = document.getElementById('confettiContainer');
+
+        function showScreen(target) {
+            [screen1, screen2, screen3].forEach(s => {
+                s.classList.remove('screen-active');
+                s.classList.add('screen-hidden');
+            });
+            target.classList.remove('screen-hidden');
+            target.classList.add('screen-active');
+
+            if (target === screen3) {
+                createConfetti();
+                confettiContainer.classList.remove('hidden');
+            } else {
+                confettiContainer.classList.add('hidden');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* =========================================================
+           3. SCREEN 1: "DO YOU LOVE ME?" LOGIC
+        ========================================================= */
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const yesFullscreenBtn = document.getElementById('yesFullscreenBtn');
+        const subPrompt = document.getElementById('subPrompt');
+
+        const noPhrases = [
+            "No",
+            "Are you sure?",
+            "Really?",
+            "Think again!",
+            "Pretty please?",
+            "Don't break my heart 💔",
+            "Last chance..."
+        ];
+
+        const subPrompts = [
+            "Before we step into 2027 together...",
+            "Hey, I think your finger slipped!",
+            "I'll ask nicely one more time...",
+            "Come on, you know the right answer!",
+            "Okay, I'm making it easier to click Yes now!"
+        ];
+
+        let noClickCount = 0;
+
+        noBtn.addEventListener('click', () => {
+            noClickCount++;
+
+            // Update playful text on No button and subtitle
+            noBtn.textContent = noPhrases[Math.min(noClickCount, noPhrases.length - 1)];
+            subPrompt.textContent = subPrompts[Math.min(noClickCount, subPrompts.length - 1)];
+
+            // Grow Yes button progressively
+            const yesScale = 1 + noClickCount * 0.28;
+            yesBtn.style.transform = `scale(${yesScale})`;
+
+            // Shrink No button slightly
+            const noScale = Math.max(0.45, 1 - noClickCount * 0.11);
+            noBtn.style.transform = `scale(${noScale})`;
+            noBtn.style.opacity = `${Math.max(0.35, 1 - noClickCount * 0.12)}`;
+
+            // After 5 "No" clicks, let Yes gracefully fill the entire screen
+            if (noClickCount >= 5) {
+                yesFullscreenBtn.classList.remove('opacity-0', 'pointer-events-none', 'scale-50');
+                yesFullscreenBtn.classList.add('opacity-100', 'pointer-events-auto', 'scale-100');
+            }
+        });
+
+        function acceptLove() {
+            // Reset fullscreen overlay if active
+            yesFullscreenBtn.classList.add('opacity-0', 'pointer-events-none', 'scale-50');
+            yesFullscreenBtn.classList.remove('opacity-100', 'pointer-events-auto', 'scale-100');
+            showScreen(screen2);
+            startPhotobooth();
+        }
+
+        yesBtn.addEventListener('click', acceptLove);
+        yesFullscreenBtn.addEventListener('click', acceptLove);
+
+        /* =========================================================
+           4. SCREEN 2: ANIMATED PHOTOBOOTH LOGIC
+        ========================================================= */
+        const flashOverlay = document.getElementById('flashOverlay');
+        const boothProgress = document.getElementById('boothProgress');
+        const frameCounter = document.getElementById('frameCounter');
+        const photoCaption = document.getElementById('photoCaption');
+        const nextToLetterBtn = document.getElementById('nextToLetterBtn');
+        const replayBtn = document.getElementById('replayBtn');
+        const photoUpload = document.getElementById('photoUpload');
+
+        const captions = [
+            "Every moment with you is magic",
+            "My favorite laugh in the whole world",
+            "Distance has nothing on us",
+            "Ready for 2027 by your side ✨"
+        ];
+
+        const slides = [
+            document.getElementById('slide0'),
+            document.getElementById('slide1'),
+            document.getElementById('slide2'),
+            document.getElementById('slide3')
+        ];
+
+        let boothTimer = null;
+        let progressInterval = null;
+        const SLIDE_DURATION = 2600; // ms per photo
+        const TOTAL_DURATION = SLIDE_DURATION * slides.length;
+
+        function triggerFlash() {
+            flashOverlay.classList.remove('flash-active');
+            void flashOverlay.offsetWidth; // force reflow
+            flashOverlay.classList.add('flash-active');
+        }
+
+        function setActiveSlide(index) {
+            slides.forEach((slide, i) => {
+                if (i === index) {
+                    slide.classList.remove('photo-inactive');
+                    slide.classList.add('photo-active');
+                } else {
+                    slide.classList.remove('photo-active');
+                    slide.classList.add('photo-inactive');
+                }
+            });
+            frameCounter.textContent = `0${index + 1} / 04`;
+            photoCaption.style.opacity = '0';
+            setTimeout(() => {
+                photoCaption.textContent = captions[index];
+                photoCaption.style.opacity = '1';
+            }, 180);
+            triggerFlash();
+        }
+
+        function startPhotobooth() {
+            clearTimeout(boothTimer);
+            clearInterval(progressInterval);
+
+            // Hide Next button until sequence finishes
+            nextToLetterBtn.classList.add('opacity-0', 'pointer-events-none', 'scale-90');
+            nextToLetterBtn.classList.remove('opacity-100', 'pointer-events-auto', 'scale-100');
+
+            boothProgress.style.width = '0%';
+            let currentSlide = 0;
+            setActiveSlide(currentSlide);
+
+            const startTime = Date.now();
+
+            progressInterval = setInterval(() => {
+                const elapsed = Date.now() - startTime;
+                const percent = Math.min(100, (elapsed / TOTAL_DURATION) * 100);
+                boothProgress.style.width = `${percent}%`;
+
+                const targetSlide = Math.min(slides.length - 1, Math.floor(elapsed / SLIDE_DURATION));
+                if (targetSlide !== currentSlide) {
+                    currentSlide = targetSlide;
+                    setActiveSlide(currentSlide);
+                }
+
+                if (elapsed >= TOTAL_DURATION) {
+                    clearInterval(progressInterval);
+                    boothProgress.style.width = '100%';
+                    // Reveal glowing Next button
+                    nextToLetterBtn.classList.remove('opacity-0', 'pointer-events-none', 'scale-90');
+                    nextToLetterBtn.classList.add('opacity-100', 'pointer-events-auto', 'scale-100');
+                }
+            }, 60);
+        }
+
+        replayBtn.addEventListener('click', startPhotobooth);
+        nextToLetterBtn.addEventListener('click', () => showScreen(screen3));
+
+        // Optional local photo upload for sender to preview their own 4 photos
+        photoUpload.addEventListener('change', (e) => {
+            const files = Array.from(e.target.files).slice(0, 4);
+            if (!files.length) return;
+
+            files.forEach((file, idx) => {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const imgEl = document.getElementById(`img${idx}`);
+                    const placeholderEl = document.getElementById(`placeholder${idx}`);
+                    imgEl.src = ev.target.result;
+                    imgEl.classList.remove('hidden');
+                    placeholderEl.classList.add('hidden');
+                };
+                reader.readAsDataURL(file);
+            });
+            startPhotobooth();
+        });
+
+        /* =========================================================
+           5. SCREEN 3: EDITABLE LOVE LETTER & BACK TO START
+        ========================================================= */
+        const editLetterToggle = document.getElementById('editLetterToggle');
+        const letterBodyView = document.getElementById('letterBodyView');
+        const letterSignView = document.getElementById('letterSignView');
+        const letterBodyEdit = document.getElementById('letterBodyEdit');
+
+        const letterHeading = document.getElementById('letterHeading');
+        const letterSignText = document.getElementById('letterSignText');
+
+        const editHeadingInput = document.getElementById('editHeadingInput');
+        const editBodyInput = document.getElementById('editBodyInput');
+        const editSignInput = document.getElementById('editSignInput');
+        const saveEditBtn = document.getElementById('saveEditBtn');
+        const cancelEditBtn = document.getElementById('cancelEditBtn');
+        const backToStartBtn = document.getElementById('backToStartBtn');
+
+        editLetterToggle.addEventListener('click', () => {
+            editHeadingInput.value = letterHeading.textContent.trim();
+            editBodyInput.value = letterBodyView.textContent.trim();
+            editSignInput.value = letterSignText.textContent.trim();
+
+            letterBodyView.classList.add('hidden');
+            letterSignView.classList.add('hidden');
+            letterBodyEdit.classList.remove('hidden');
+            editLetterToggle.classList.add('hidden');
+        });
+
+        function closeLetterEdit() {
+            letterBodyEdit.classList.add('hidden');
+            letterBodyView.classList.remove('hidden');
+            letterSignView.classList.remove('hidden');
+            editLetterToggle.classList.remove('hidden');
+        }
+
+        cancelEditBtn.addEventListener('click', closeLetterEdit);
+
+        saveEditBtn.addEventListener('click', () => {
+            letterHeading.textContent = editHeadingInput.value.trim() || "My Dearest Love,";
+            letterBodyView.textContent = editBodyInput.value.trim();
+            letterSignText.textContent = editSignInput.value.trim() || "Forever yours ♥";
+            closeLetterEdit();
+        });
+
+        // Back to Start resets Screen 1 playfully
+        backToStartBtn.addEventListener('click', () => {
+            noClickCount = 0;
+            noBtn.textContent = "No";
+            noBtn.style.transform = "scale(1)";
+            noBtn.style.opacity = "1";
+            yesBtn.style.transform = "scale(1)";
+            subPrompt.textContent = "Before we step into 2027 together...";
+            clearInterval(progressInterval);
+            showScreen(screen1);
+        });
+
+        // Initialize background particles on load
+        window.addEventListener('load', () => {
+            createBackgroundParticles();
+        });
+    </script>
+</body>
+</html>
